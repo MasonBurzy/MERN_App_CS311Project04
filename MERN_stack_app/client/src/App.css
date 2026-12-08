@@ -1,0 +1,55 @@
+.app {
+  padding: 20px;
+  margin: 20px;
+}
+
+.header {
+  color: white;
+  text-align: center;
+}
+
+body {
+  background-color: #2b3137;
+  margin: 0;
+}
+
+.add-section {
+  background-color: white;
+  padding: 25px;
+  margin-bottom: 25px;
+  border-radius: 8px;
+
+}
+
+.inventory-section {
+  background-color: white;
+  padding: 25px;
+  border-radius: 8px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-weight: bold;
+}
+
+button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 5px;
+  background-color: #2b3137;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover {
+  background-color: #7e8184;
+}
+
+table {
+  width: 300mm;
+}

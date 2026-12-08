@@ -6,29 +6,15 @@ const API_URL = "http://127.0.0.1:5001/api/furniture";
 
 function App() {
   const [furniture, setFurniture] = useState([]);
-
   const [name, setName] = useState("");
-
   const [purchasePrice, setPurchasePrice] = useState("");
   const [askingPrice, setAskingPrice] = useState("");
   const [status, setStatus] = useState("");
-
   const [editingId, setEditingId] = useState(null);
   const [editAskingPrice, setEditAskingPrice] = useState("");
   const [editStatus, setEditStatus] = useState("");
 
-  // READ
-  const fetchFurniture = async () => {
-    const response = await fetch(API_URL);
-    const data = await response.json();
-    setFurniture(data);
-  };
-
-  useEffect(() => {
-    fetchFurniture();
-  }, []);
-
-  // CREATE
+  // Create
   const addFurniture = async (e) => {
     e.preventDefault();
 
@@ -51,7 +37,20 @@ function App() {
     fetchFurniture();
   };
 
-  // UPDATE
+  // Read
+  const fetchFurniture = async () => {
+    const response = await fetch(API_URL);
+    const data = await response.json();
+    setFurniture(data);
+  };
+
+  useEffect(() => {
+    fetchFurniture();
+  }, []);
+
+  
+
+  // Update
   const updateFurniture = async (id) => {
     await fetch(`${API_URL}/${id}`, {
       method: "PUT",
@@ -66,7 +65,7 @@ function App() {
     fetchFurniture();
   };
 
-  // DELETE
+  // Delete
   const deleteFurniture = async (id) => {
     await fetch(`${API_URL}/${id}`, {
       method: "DELETE"
@@ -78,19 +77,15 @@ function App() {
   return (
     <div className="app">
       <header className="header">
-        <h1>FlipTrack</h1>
-        <p>Couch Flip Inventory Manager</p>
+        <h1>Couch Flipping Inventory Manager</h1>
       </header>
 
-      <main className="container">
-
-        {/* ADD FURNITURE */}
+      <main>
         <section className="add-section">
           <h2>Add Furniture</h2>
 
           <form onSubmit={addFurniture}>
-            <div className="form-grid">
-
+            <div>
               <div className="form-group">
                 <label>Furniture Name</label>
                 <input value={name} onChange={(e) => setName(e.target.value)} />
@@ -116,8 +111,6 @@ function App() {
             </div>
           </form>
         </section>
-
-        {/* FURNITURE INVENTORY */}
         <section className="inventory-section">
           <h2>Furniture Inventory</h2>
 
@@ -125,7 +118,6 @@ function App() {
             <thead>
               <tr>
                 <th>Name</th>
-                
                 <th>Purchase Price</th>
                 <th>Asking Price</th>
                 <th>Status</th>
@@ -137,9 +129,7 @@ function App() {
               {furniture.map((item) => (
                 <tr key={item._id}>
                   <td>{item.name}</td>
-                  
                   <td>${item.purchasePrice}</td>
-
                   <td>
                     {editingId === item._id ? (
                       <input
@@ -163,19 +153,17 @@ function App() {
                   </td>
 
                   <td>
-                    {editingId === item._id ? (
-                      <button onClick={() => updateFurniture(item._id)}>
-                        Save
-                      </button>
-                    ) : (
-                      <button onClick={() => {
+                    <button onClick={() => {
+                      if (editingId === item._id) {
+                        updateFurniture(item._id);
+                      } else {
                         setEditingId(item._id);
                         setEditAskingPrice(item.askingPrice);
                         setEditStatus(item.status);
-                      }}>
-                        Update
-                      </button>
-                    )}
+                      }
+                    }}>
+                      {editingId === item._id ? "Save" : "Update"}
+                    </button>
 
                     <button onClick={() => deleteFurniture(item._id)}>
                       Delete
@@ -185,7 +173,6 @@ function App() {
               ))}
             </tbody>
           </table>
-
         </section>
       </main>
     </div>
